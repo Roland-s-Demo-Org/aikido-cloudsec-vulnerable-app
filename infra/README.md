@@ -25,7 +25,7 @@ This stack deploys a single public EC2 instance running the vulnerable app, an e
 ## Deployment Shape
 
 - The template expects you to pass the default `VpcId` and a public `SubnetId` from that VPC.
-- The EC2 instance is launched with IMDS enabled and `HttpTokens=optional`, which leaves IMDSv1 reachable from the instance.
+- The EC2 instance is launched with IMDS enabled and `HttpTokens=required`, which disables tokenless IMDSv1 requests and requires IMDSv2 session tokens.
 - The instance ENI explicitly associates a public IP address, and the stack also allocates an Elastic IP so the attendee entrypoint stays stable.
 - Nginx listens on port `80` and proxies requests to the Node app on `AppPort`.
 - The security group allows both `80` and `443` so the instance is ready for Let's Encrypt or another on-instance TLS setup.

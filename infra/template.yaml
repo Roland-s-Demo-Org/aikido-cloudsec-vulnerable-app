@@ -128,7 +128,7 @@ Resources:
       KeyName: !If [HasKeyName, !Ref KeyName, !Ref 'AWS::NoValue']
       MetadataOptions:
         HttpEndpoint: enabled
-        HttpTokens: optional
+        HttpTokens: required
       NetworkInterfaces:
         - AssociatePublicIpAddress: true
           DeviceIndex: '0'
