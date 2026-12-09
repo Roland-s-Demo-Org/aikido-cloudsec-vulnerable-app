@@ -9,6 +9,9 @@ image:
 
 appPort: 3000
 
+podSecurityContext:
+  runAsNonRoot: true
+
 service:
   type: ClusterIP
   port: 80

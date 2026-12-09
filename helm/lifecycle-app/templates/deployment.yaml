@@ -1,7 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ .Release.Name }}-lifecycle-app
+  name: "{{ .Release.Name }}-lifecycle-app"
   labels:
     app: {{ .Release.Name }}-lifecycle-app
 spec:
@@ -12,8 +12,10 @@ spec:
   template:
     metadata:
       labels:
-        app: {{ .Release.Name }}-lifecycle-app
+        app: "{{ .Release.Name }}-lifecycle-app"
     spec:
+      securityContext:
+{{ toYaml .Values.podSecurityContext | nindent 8 }}
       containers:
         - name: app
           image: "{{ .Values.image.registry }}/{{ .Values.image.repository }}:{{ .Values.image.tag }}"
