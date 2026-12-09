@@ -246,6 +246,29 @@ app.get("/", (req, res) => {
   res.type("html").send(renderPage(req.query.url || ""));
 });
 
+function buildValidatedUrl(baseUrl) {
+  try {
+    if (baseUrl.includes("/../") || /\/%2e%2e\//i.test(baseUrl)) {
+      throw new Error("Invalid path");
+    }
+
+    const url = new URL(baseUrl);
+
+    const allowedDomains = ["endoflife.date"];
+    if (!allowedDomains.includes(url.hostname)) {
+      throw new Error("Invalid host");
+    }
+
+    if (!["http:", "https:"].includes(url.protocol)) {
+      throw new Error("Invalid protocol");
+    }
+
+    return url.href;
+  } catch {
+    throw new Error("Invalid URL");
+  }
+}
+
 app.get("/fetch", async (req, res) => {
   const target = req.query.url;
 
@@ -255,7 +278,7 @@ app.get("/fetch", async (req, res) => {
   }
 
   try {
-    const upstream = await fetch(target);
+    const upstream = await fetch(buildValidatedUrl(target));
     const body = await upstream.text();
     const headers = {};
 
