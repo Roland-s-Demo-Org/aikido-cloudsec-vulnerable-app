@@ -24,3 +24,7 @@ redis:
   image:
     repository: public.ecr.aws/docker/library/redis
     tag: "7.0.11"
+
+# Security context for pod
+podSecurityContext:
+  runAsNonRoot: true

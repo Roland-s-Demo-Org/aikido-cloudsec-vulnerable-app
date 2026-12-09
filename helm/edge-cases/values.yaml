@@ -1,5 +1,9 @@
 # --- should be skipped ---
 
+# Security context for pod
+podSecurityContext:
+  runAsNonRoot: true
+
 # private registry hostname
 api:
   image:

@@ -1,7 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ .Release.Name }}-observability
+  name: "{{ .Release.Name }}-observability"
   labels:
     app: {{ .Release.Name }}-observability
 spec:
@@ -12,8 +12,10 @@ spec:
   template:
     metadata:
       labels:
-        app: {{ .Release.Name }}-observability
+        app: "{{ .Release.Name }}-observability"
     spec:
+      securityContext:
+{{ toYaml .Values.podSecurityContext | nindent 8 }}
       containers:
         - name: podinfo
           image: {{ .Values.podinfo.image | quote }}
