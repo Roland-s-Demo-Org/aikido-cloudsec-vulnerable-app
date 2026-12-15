@@ -10,7 +10,7 @@
     "node": ">=20"
   },
   "dependencies": {
+    "@aikidosec/firewall": "1.9.3",
     "express": "^4.21.2"
   }
 }
-
