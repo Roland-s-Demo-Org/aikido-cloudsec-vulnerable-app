@@ -1,6 +1,9 @@
+const Zen = require("@aikidosec/firewall");
 const express = require("express");
 
 const app = express();
+
+Zen.addExpressMiddleware(app);
 
 const PORT = Number.parseInt(process.env.PORT || "3000", 10);
 const APP_TITLE = process.env.APP_TITLE || "Lifecycle Lookup";
